@@ -1,0 +1,60 @@
+<!DOCTYPE html><html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>XDarkCoin</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; background: #0a0a0a; color: #e0e0e0; }
+    .card { background: #121212; padding: 20px; border-radius: 15px; width: 320px; margin: auto; box-shadow: 0 4px 15px rgba(0,0,0,0.5); }
+    button { padding: 10px 20px; border: none; border-radius: 10px; cursor: pointer; background: #1f1f1f; color: #fff; }
+    button:hover { background: #2c2c2c; }
+    #result { margin-top: 15px; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>XDarkCoin Game</h2><p><strong>Saldo:</strong></p>
+<p>BTC: <span id="btcBalance">1.0000</span></p>
+<p>MYR: <span id="myrBalance">20.00</span></p>
+<p>USD: <span id="usdBalance">5.00</span></p>
+
+<button onclick="flipCoin('buy')">Buy</button>
+<button onclick="flipCoin('sell')">Sell</button>
+
+<p id="result"></p>
+
+  </div><audio id="sfx" src="https://actions.google.com/sounds/v1/foley/coin_drop_1.mp3"></audio>
+
+  <script>
+    let btc = 1.0;
+    let myr = 20.0;
+    let usd = 5.0;
+
+    function updateUI() {
+      document.getElementById('btcBalance').innerText = btc.toFixed(4);
+      document.getElementById('myrBalance').innerText = myr.toFixed(2);
+      document.getElementById('usdBalance').innerText = usd.toFixed(2);
+    }
+
+    function flipCoin(action) {
+      const sound = document.getElementById('sfx');
+      sound.play();
+
+      const result = Math.random() < 0.5 ? 'win' : 'lose';
+      let message = '';
+
+      if (action === 'buy') {
+        if (result === 'win') { btc += 0.01; message = 'Buy berjaya!'; }
+        else { btc -= 0.01; message = 'Buy rugi!'; }
+      }
+
+      if (action === 'sell') {
+        if (result === 'win') { myr += 1; message = 'Sell untung!'; }
+        else { myr -= 1; message = 'Sell rugi!'; }
+      }
+
+      document.getElementById('result').innerText = message;
+      updateUI();
+    }
+  </script></body>
+</html>
